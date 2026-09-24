@@ -1,0 +1,63 @@
+ls() {
+    eza --icons --group-directories-first "$@"
+}
+tree() {
+    ls --tree "$@"
+}
+fk() {
+  local pids
+  pids=($(ps -ef | fzf --exact --multi --preview='echo {} | awk "{print \$2}" | xargs -r ps -p {} -o cmd=' -q "$@" | awk '{print $2}'))
+  if [ ${#pids[@]} -gt 0 ]; then
+    echo "Éxecuter : \"kill ${pids[*]}\" ?"
+    echo "Confirmer [Entrer], Annuler [Ctrl + C]"
+    read -r
+    kill "${pids[@]}"
+    if [ $? -eq 0 ]; then
+      echo "Processus killed !"
+    fi
+  fi
+}
+mkdircd() {
+  mkdir -p $@
+  cd $@
+}
+
+javaswitch() {
+    # Récupère les versions installées et local only
+    local versions
+    versions=$(sdk list java 2>/dev/null | awk '
+        /installed|local only/ {
+            # Extrait le nom (dernière colonne) et la version (3ème champ)
+            n = split($0, a, "|")
+            name = a[n]
+            version = a[3]
+            gsub(/^[ \t]+|[ \t]+$/, "", name)
+            gsub(/^[ \t]+|[ \t]+$/, "", version)
+            if (name != "" && version != "")
+                printf "%-15s - %s\n", version, name
+        }
+    ')
+
+    if [[ -z "$versions" ]]; then
+        echo "Aucune version Java trouvée."
+        return 1
+    fi
+
+    # Sélection interactive avec fzf
+    local selected
+    selected=$(echo "$versions" | fzf \
+        --prompt="Java version > " \
+        --height=~10 \
+        --reverse \
+        --no-sort \
+        --header="Sélectionne une version Java (Entrée pour valider, Échap pour annuler)")
+
+    [[ -z "$selected" ]] && return 0
+
+    # Extrait le nom (après " - ")
+    local sdk_name
+    sdk_name=$(echo "$selected" | sed 's/.*- //')
+
+    echo "-> sdk use java $sdk_name"
+    sdk use java "$sdk_name"
+}
