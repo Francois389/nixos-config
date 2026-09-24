@@ -73,6 +73,7 @@
     python3
     
     affine
+    discord
   ];
 
   # Theme KDE
