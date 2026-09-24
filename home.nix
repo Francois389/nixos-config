@@ -33,9 +33,18 @@
     '';
   };
 
+  services.ssh-agent.enable = true;
+
   programs.git = {
     enable = true;
+    signing = {
+      key = "~/.ssh/id_ed25519.pub";
+      signByDefault = true;
+    };
     settings = {
+      gpg = {
+        format = "ssh";
+      };
       user = {
         name  = "François SP";
         email = "francois-sp@gmx.fr";
