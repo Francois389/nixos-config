@@ -62,6 +62,8 @@
     lazygit
     pnpm
     python3
+    
+    affine
   ];
 
   # Theme KDE
