@@ -13,11 +13,12 @@
     autosuggestion.enable = true;
     syntaxHighlighting.enable = true;
     shellAliases = {
-      nixos-update = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles#fsp-hp";
+      update-nixos = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles#fsp-hp";
     };
 
     oh-my-zsh = {
       enable = true;
+      theme = "bira";
       plugins = [
         "git"
         "extract"
