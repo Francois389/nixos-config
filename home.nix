@@ -76,6 +76,10 @@
     discord
     darkly
     jetbrains-toolbox
+    btop
+    jdk
+    jq
+    bruno
   ];
 
   # Theme KDE
