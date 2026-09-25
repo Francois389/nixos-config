@@ -62,6 +62,10 @@
     };
   };
 
+  # Theme KDE
+  qt.style.package = with pkgs; [ darkly-qt5 darkly ];
+  qt.platformTheme.name = "qtct";
+
   home.packages = with pkgs; [
     ripgrep
     eza
@@ -82,9 +86,6 @@
     bruno
     libreoffice
     virtualbox
+    prismlauncher
   ];
-
-  # Theme KDE
-  qt.style.package = with pkgs; [ darkly-qt5 darkly ];
-  qt.platformTheme.name = "qtct";
 }
