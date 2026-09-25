@@ -74,6 +74,8 @@
     
     affine
     discord
+    darkly
+    jetbrains-toolbox
   ];
 
   # Theme KDE
