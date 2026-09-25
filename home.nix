@@ -80,6 +80,7 @@
     jdk
     jq
     bruno
+    libreoffice
   ];
 
   # Theme KDE
