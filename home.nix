@@ -81,6 +81,7 @@
     jq
     bruno
     libreoffice
+    virtualbox
   ];
 
   # Theme KDE
