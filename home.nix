@@ -87,5 +87,6 @@
     libreoffice
     virtualbox
     prismlauncher
+    gimp
   ];
 }
