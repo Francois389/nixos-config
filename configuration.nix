@@ -1,5 +1,11 @@
 { config, pkgs, ... }:
 
+let
+  sddmBackground = pkgs.runCommand "sddm-bg" {} ''
+    mkdir -p $out
+    cp ${./image/croissant-jupiter-large.jpg} $out/background.jpg
+  '';
+in
 {
   imports =
     [
@@ -10,7 +16,7 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   networking.hostName = "fsp-hp";
-  networking.wireless.enable = true;  
+  networking.wireless.enable = true;
   networking.networkmanager.enable = true;
 
   time.timeZone = "Europe/Paris";
@@ -82,6 +88,11 @@
   nixpkgs.config.allowUnfree = true;
 
    environment.systemPackages = with pkgs; [
+     (pkgs.writeTextDir "share/sddm/themes/breeze/theme.conf.user" ''
+       [General]
+       background=${sddmBackground}/background.jpg
+     '')
+
      vim
      wget
      git

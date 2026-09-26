@@ -66,6 +66,11 @@
   qt.style.package = with pkgs; [ darkly-qt5 darkly ];
   qt.platformTheme.name = "qtct";
 
+  programs.plasma = {
+    enable = true;
+    workspace.wallpaper = ./image/jupiter-juno-mission.jpg;
+  };
+
   home.packages = with pkgs; [
     ripgrep
     eza
