@@ -39,24 +39,25 @@
 
   services.ssh-agent.enable = true;
 
-  programs.git = {
-    enable = true;
-    signing = {
-      key = "~/.ssh/id_ed25519.pub";
-      signByDefault = true;
-    };
-    settings = {
-      gpg = {
-        format = "ssh";
-      };
-      user = {
-        name  = "François SP";
-        email = "francois-sp@gmx.fr";
-      };
-      init.defaultBranch = "main";
-    };
-  };
+  # Tous les "programs.*" regroupés dans un seul bloc pour éviter
+  # toute confusion sur la fusion des attributs.
   programs = {
+    git = {
+      enable = true;
+      signing = {
+        key = "~/.ssh/id_ed25519.pub";
+        signByDefault = true;
+      };
+      settings = {
+        gpg.format = "ssh";
+        user = {
+          name  = "François SP";
+          email = "francois-sp@gmx.fr";
+        };
+        init.defaultBranch = "main";
+      };
+    };
+
     fzf.enable = true;
     zoxide.enable = true;
     bat.enable = true;
@@ -77,26 +78,33 @@
   };
 
   home.packages = with pkgs; [
+    # CLI / outils système
     ripgrep
     eza
     fastfetch
     fd
     dust
     lazygit
+    jq
+    btop
+
+    # Dev
     pnpm
     python3
-    
-    affine
-    discord
-    darkly
-    jetbrains-toolbox
-    btop
     jdk
-    jq
+    jetbrains-toolbox
     bruno
+
+    # Bureautique / productivité
     libreoffice
+    affine
+
+    # Multimédia / création
+    gimp
+
+    # Loisirs
+    discord
     virtualbox
     prismlauncher
-    gimp
   ];
 }
