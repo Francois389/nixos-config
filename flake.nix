@@ -24,7 +24,7 @@
           home-manager = {
             useGlobalPkgs = true;
             useUserPackages = true;
-            sharedModules = [ plasma-manager.homeManagerModules.plasma-manager ];
+            sharedModules = [ plasma-manager.homeModules.plasma-manager ];
             users.fsp = import ./home.nix;
             backupFileExtension = "backup";
           };
