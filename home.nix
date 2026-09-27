@@ -1,6 +1,10 @@
 { config, pkgs, ... }:
 
 {
+  imports = [
+    ./config/plasma/plasma-config.nix
+  ];
+
   home.username = "fsp";
   home.homeDirectory = "/home/fsp";
   home.stateVersion = "26.05";
@@ -69,6 +73,7 @@
   programs.plasma = {
     enable = true;
     workspace.wallpaper = ./image/jupiter-juno-mission.jpg;
+    kscreenlocker.appearance.wallpaper = ./image/croissant-jupiter-large.jpg;
   };
 
   home.packages = with pkgs; [
