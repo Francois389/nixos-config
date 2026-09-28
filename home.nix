@@ -87,6 +87,8 @@
     lazygit
     jq
     btop
+    zenmap
+    nmap
 
     # Dev
     pnpm
