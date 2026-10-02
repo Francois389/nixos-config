@@ -105,6 +105,9 @@
     pnpm
     python3
     jdk
+    jdk25
+    jdk21
+    jdk17
     jetbrains-toolbox
     jetbrains.idea
     bruno
