@@ -59,12 +59,25 @@
     };
 
     fzf.enable = true;
-    zoxide.enable = true;
+    zoxide = {
+      enable = true;
+      enableZshIntegration = true;
+      options = [
+        "--cmd cd"
+      ];
+    };
     bat.enable = true;
     direnv = {
       enable = true;
       nix-direnv.enable = true;
     };
+  };
+
+  home-manager.users.fsp.services.kdeconnect.enable = true;
+
+  networking.firewall = rec {
+    allowedTCPPortRanges = [ { from = 1714; to = 1764; } ];
+    allowedUDPPortRanges = allowedTCPPortRanges;
   };
 
   # Theme KDE
@@ -89,6 +102,7 @@
     btop
     zenmap
     nmap
+    zoxide
 
     # Dev
     pnpm
@@ -96,10 +110,12 @@
     jdk
     jetbrains-toolbox
     bruno
+    maven
 
     # Bureautique / productivité
     libreoffice
     affine
+    kdePackages.kruler
 
     # Multimédia / création
     gimp
