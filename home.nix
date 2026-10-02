@@ -106,6 +106,7 @@
     python3
     jdk
     jetbrains-toolbox
+    jetbrains.idea
     bruno
     maven
 
