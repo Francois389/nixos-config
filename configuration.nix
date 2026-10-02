@@ -22,9 +22,15 @@ in
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  networking.hostName = "fsp-hp";
-  networking.wireless.enable = true;
-  networking.networkmanager.enable = true;
+  networking = {
+    hostName = "fsp-hp";
+    wireless.enable = true;
+    networkmanager.enable = true;
+    firewall = {
+      allowedTCPPortRanges = [ { from = 1714; to = 1764; } ];
+      allowedUDPPortRanges = [ { from = 1714; to = 1764; } ];
+    };
+  };
 
   time.timeZone = "Europe/Paris";
 

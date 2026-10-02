@@ -38,6 +38,10 @@
   };
 
   services.ssh-agent.enable = true;
+  services.kdeconnect = {
+    enable = true;
+    indicator = true;
+  };
 
   # Tous les "programs.*" regroupés dans un seul bloc pour éviter
   # toute confusion sur la fusion des attributs.
@@ -71,13 +75,6 @@
       enable = true;
       nix-direnv.enable = true;
     };
-  };
-
-  home-manager.users.fsp.services.kdeconnect.enable = true;
-
-  networking.firewall = rec {
-    allowedTCPPortRanges = [ { from = 1714; to = 1764; } ];
-    allowedUDPPortRanges = allowedTCPPortRanges;
   };
 
   # Theme KDE
