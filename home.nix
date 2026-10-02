@@ -86,6 +86,12 @@
     workspace.wallpaper = ./image/jupiter-juno-mission.jpg;
     kscreenlocker.appearance.wallpaper = ./image/croissant-jupiter-large.jpg;
   };
+  
+  home.file = {
+    ".jdks/jdk17".source = pkgs.jdk17.home;
+    ".jdks/jdk21".source = pkgs.jdk21.home;
+    ".jdks/jdk25".source = pkgs.jdk25.home;
+  };
 
   home.packages = with pkgs; [
     # CLI / outils système
@@ -104,10 +110,7 @@
     # Dev
     pnpm
     python3
-    jdk
     jdk25
-    jdk21
-    jdk17
     jetbrains-toolbox
     jetbrains.idea
     bruno
