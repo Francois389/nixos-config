@@ -115,6 +115,7 @@
     jetbrains.idea
     bruno
     maven
+    vscode
 
     # Bureautique / productivité
     libreoffice
