@@ -116,6 +116,7 @@
     bruno
     maven
     vscode
+    virtualbox
 
     # Bureautique / productivité
     libreoffice
@@ -127,7 +128,6 @@
 
     # Loisirs
     discord
-    virtualbox
     prismlauncher
   ];
 }
