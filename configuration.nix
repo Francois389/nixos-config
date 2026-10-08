@@ -99,6 +99,14 @@ in
     };
   };
 
+  nix.settings.auto-optimise-store = true;
+  programs.nh = {
+    enable = true;
+    clean.enable = true;
+    clean.extraArgs = "--keep-since 4d --keep 3";
+    flake = "/home/fsp/nixos-dotfiles";
+  };
+
   # Ne pas modifier sans avoir lu la doc :
   # https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion
   system.stateVersion = "26.05";
