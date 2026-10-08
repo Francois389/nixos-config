@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, pkgs-unstable, ... }:
 
 {
   imports = [
@@ -124,7 +124,6 @@
     maven
     vscode
     virtualbox
-    pangolin-cli
 
     # Bureautique / productivité
     libreoffice
@@ -138,5 +137,7 @@
     # Loisirs
     discord
     prismlauncher
+  ] ++ [
+    pkgs-unstable.pangolin-cli
   ];
 }
