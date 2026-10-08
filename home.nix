@@ -132,6 +132,7 @@
 
     # Multimédia / création
     gimp
+    freecad
 
     # Loisirs
     discord
