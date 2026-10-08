@@ -124,6 +124,7 @@
     maven
     vscode
     virtualbox
+    pangolin-cli
 
     # Bureautique / productivité
     libreoffice
