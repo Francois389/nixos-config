@@ -37,7 +37,15 @@
     '';
   };
 
-  services.ssh-agent.enable = true;
+  # Charge la clé SSH dans l'agent à l'ouverture de session KDE
+  # (nécessaire pour la signature des commits avec id_ed25519.pub)
+  xdg.configFile."autostart/ssh-add.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=ssh-add
+    Exec=sh -c 'SSH_ASKPASS_REQUIRE=prefer ssh-add ~/.ssh/id_ed25519 < /dev/null'
+  '';
+
   services.kdeconnect = {
     enable = true;
     indicator = true;
