@@ -1,4 +1,4 @@
-{ config, pkgs, pkgs-unstable, ... }:
+{ config, pkgs, lib, pkgs-unstable, ... }:
 
 {
   imports = [
@@ -62,6 +62,7 @@
       };
       settings = {
         gpg.format = "ssh";
+        gpg.ssh.allowedSignersFile = "${config.xdg.configHome}/git/allowed_signers";
         user = {
           name  = "François SP";
           email = "francois-sp@gmx.fr";
@@ -84,6 +85,13 @@
       nix-direnv.enable = true;
     };
   };
+  home.activation.allowedSigners = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if [ -f "$HOME/.ssh/id_ed25519.pub" ]; then
+      run mkdir -p "$HOME/.config/git"
+      echo "${config.programs.git.settings.user.email} $(cat "$HOME/.ssh/id_ed25519.pub")" \
+        > "$HOME/.config/git/allowed_signers"
+    fi
+  '';
 
   # Theme KDE
   qt.style.package = with pkgs; [ darkly-qt5 darkly ];
