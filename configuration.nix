@@ -21,6 +21,7 @@ in
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.tmp.cleanOnBoot = true;
 
   networking = {
     hostName = "fsp-hp";
@@ -106,6 +107,7 @@ in
     clean.extraArgs = "--keep-since 4d --keep 3";
     flake = "/home/fsp/nixos-dotfiles";
   };
+  programs.nix-ld.enable = true;
 
   # Ne pas modifier sans avoir lu la doc :
   # https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion
