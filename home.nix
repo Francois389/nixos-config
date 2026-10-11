@@ -145,6 +145,7 @@
     # Loisirs
     discord
     prismlauncher
+    deezer-desktop
   ] ++ [
     pkgs-unstable.pangolin-cli
   ];
