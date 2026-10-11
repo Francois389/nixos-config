@@ -100,6 +100,14 @@ in
     };
   };
 
+  # Imprimante
+  services.printing.enable = true;
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };
+
   nix.settings.auto-optimise-store = true;
   programs.nh = {
     enable = true;
