@@ -141,6 +141,7 @@
     # Multimédia / création
     gimp
     freecad
+    vlc
 
     # Loisirs
     discord
