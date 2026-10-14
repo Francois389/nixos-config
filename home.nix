@@ -138,6 +138,7 @@
     libreoffice
     affine
     kdePackages.kruler
+    teams-for-linux
 
     # Multimédia / création
     gimp
