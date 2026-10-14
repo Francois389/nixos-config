@@ -132,6 +132,7 @@
     maven
     vscode
     virtualbox
+    eclipses.eclipse-modeling
 
     # Bureautique / productivité
     libreoffice
