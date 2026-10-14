@@ -131,7 +131,6 @@
     bruno
     maven
     vscode
-    virtualbox
     eclipses.eclipse-modeling
 
     # Bureautique / productivité

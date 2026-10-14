@@ -53,6 +53,8 @@ in
   nixpkgs.config.allowUnfree = true;
 
   virtualisation.docker.enable = true;
+  virtualisation.virtualbox.host.enable = true;
+  users.users.fsp.extraGroups = [ "vboxusers" ];
 
   environment.systemPackages = with pkgs; [
     sddmTheme
