@@ -1,4 +1,4 @@
-{ config, pkgs, lib, pkgs-unstable, ... }:
+{ config, pkgs, lib, pkgs-unstable, plantapp, ... }:
 
 {
   imports = [
@@ -152,5 +152,7 @@
     deezer-desktop
   ] ++ [
     pkgs-unstable.pangolin-cli
+  ] ++ [
+    plantapp.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 }

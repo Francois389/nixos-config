@@ -51,6 +51,40 @@
         "type": "github"
       }
     },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1791956154,
+        "narHash": "sha256-jBYGPi4udQ9uo4KQp9m2J0546nJVQitG15gvZSaVVAs=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "55bfb4d7437bd4e09ab7cba58a43bd68eb310044",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "plantapp": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1792100685,
+        "narHash": "sha256-Dc7hTmamKoMFmM6oNrNGmfBQlRbp7pINHpjE2ODsyJ4=",
+        "owner": "Francois389",
+        "repo": "PlantApp",
+        "rev": "086f566b34f42347c91906952c9d851a52e377b1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Francois389",
+        "repo": "PlantApp",
+        "type": "github"
+      }
+    },
     "plasma-manager": {
       "inputs": {
         "home-manager": [
@@ -79,6 +113,7 @@
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "plantapp": "plantapp",
         "plasma-manager": "plasma-manager"
       }
     }

@@ -13,9 +13,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+    plantapp.url = "github:Francois389/PlantApp";
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, plasma-manager, ... }: {
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, plasma-manager, plantapp, ... }: {
     nixosConfigurations.fsp-hp = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
@@ -29,6 +30,7 @@
             users.fsp = import ./home.nix;
             backupFileExtension = "backup";
             extraSpecialArgs = {
+              inherit plantapp;
               pkgs-unstable = import nixpkgs-unstable {
                 system = "x86_64-linux";
                 config.allowUnfree = true;
