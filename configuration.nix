@@ -17,7 +17,12 @@ in
     ./modules/audio.nix
     ./modules/gaming.nix
     ./modules/users.nix
+    ./modules/services.nix
   ];
+
+
+  my.services.enable = true;
+  # my.services.languagetool.enable = false;
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;

@@ -14,13 +14,19 @@
       inputs.home-manager.follows = "home-manager";
     };
     plantapp.url = "github:Francois389/PlantApp";
+    agenix = {
+      url = "github:ryantm/agenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, plasma-manager, plantapp, ... }: {
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, plasma-manager, plantapp, agenix, ... }: {
     nixosConfigurations.fsp-hp = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
         ./configuration.nix
+        agenix.nixosModules.default
+        { environment.systemPackages = [ agenix.packages.x86_64-linux.default ]; }
         home-manager.nixosModules.home-manager
         {
           home-manager = {
