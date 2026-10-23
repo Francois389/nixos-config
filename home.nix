@@ -11,32 +11,6 @@
 
   xdg.configFile."wezterm/wezterm.lua".source = ./config/wezterm/wezterm.lua;
 
-  programs.zsh = {
-    enable = true;
-    enableCompletion = true;
-    autosuggestion.enable = true;
-    syntaxHighlighting.enable = true;
-    shellAliases = {
-      update-nixos = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles#fsp-hp";
-    };
-
-    oh-my-zsh = {
-      enable = true;
-      theme = "bira";
-      plugins = [
-        "git"
-        "extract"
-      ];
-    };
-
-    initContent = ''
-      unalias ls 2>/dev/null
-
-      ${builtins.readFile ./config/zsh/cli_aliases}
-      ${builtins.readFile ./config/zsh/function_aliases}
-    '';
-  };
-
   # Charge la clé SSH dans l'agent à l'ouverture de session KDE
   # (nécessaire pour la signature des commits avec id_ed25519.pub)
   xdg.configFile."autostart/ssh-add.desktop".text = ''
@@ -71,6 +45,32 @@
       };
     };
 
+    zsh = {
+      enable = true;
+      enableCompletion = true;
+      autosuggestion.enable = true;
+      syntaxHighlighting.enable = true;
+      shellAliases = {
+        update-nixos = "sudo nixos-rebuild switch --flake ~/nixos-dotfiles#fsp-hp";
+      };
+
+      oh-my-zsh = {
+        enable = true;
+        theme = "bira";
+        plugins = [
+          "git"
+          "extract"
+        ];
+      };
+
+      initContent = ''
+        unalias ls 2>/dev/null
+
+        ${builtins.readFile ./config/zsh/cli_aliases}
+        ${builtins.readFile ./config/zsh/function_aliases}
+      '';
+    };
+
     fzf.enable = true;
     zoxide = {
       enable = true;
@@ -84,6 +84,8 @@
       enable = true;
       nix-direnv.enable = true;
     };
+
+    firefox.policies.Certificates.ImportEnterpriseRoots = true;
   };
   home.activation.allowedSigners = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     if [ -f "$HOME/.ssh/id_ed25519.pub" ]; then
