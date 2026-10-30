@@ -145,6 +145,7 @@
     gimp
     freecad
     vlc
+    (pkgs.callPackage ./pkgs/tigertag-studio.nix { })
 
     # Loisirs
     (discord.override {
