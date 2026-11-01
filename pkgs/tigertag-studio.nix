@@ -2,11 +2,11 @@
 
 let
   pname = "tigertag-studio";
-  version = "2.48.0";
+  version = "2.49.0";
 
   src = fetchurl {
     url = "https://github.com/TigerTag-Project/TigerTag-Studio-Manager/releases/download/v${version}/Tiger-Studio-Manager-${version}.AppImage";
-    hash = "sha256-V8y3U8m1fArv4bahSG9PxyIVMJs+iYtG4m5HFj7wGso=";
+    hash = "sha256-SyStevcRx7cD4SUuq0Em6/YCZrbR4GLNsP9dK5lOf04=";
   };
 
   contents = appimageTools.extract { inherit pname version src; };
