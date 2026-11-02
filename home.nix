@@ -101,8 +101,14 @@
 
   programs.plasma = {
     enable = true;
-    workspace.wallpaper = ./image/jupiter-juno-mission.jpg;
-    kscreenlocker.appearance.wallpaper = ./image/croissant-jupiter-large.jpg;
+    workspace.wallpaper = builtins.path {
+      path = ./image/jupiter-juno-mission.jpg;
+      name = "jupiter-juno-mission.jpg";
+    };
+    kscreenlocker.appearance.wallpaper = builtins.path {
+      path = ./image/croissant-jupiter-large.jpg;
+      name = "croissant-jupiter-large.jpg";
+    };
   };
 
   home.file = {
