@@ -20,6 +20,11 @@ in
     ./modules/services.nix
   ];
 
+  security.pki.caCertificateBlacklist = [
+    "Comodo AAA Services root"
+    "emSign ECC Root CA - G3"
+  ];
+
 
   my.services.enable = true;
   # my.services.languagetool.enable = false;
