@@ -140,6 +140,7 @@
     maven
     vscode
     eclipses.eclipse-modeling
+    pv
 
     # Bureautique / productivité
     libreoffice
