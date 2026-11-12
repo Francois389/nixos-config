@@ -155,9 +155,7 @@
     (pkgs.callPackage ./pkgs/tigertag-studio.nix { })
 
     # Loisirs
-    (discord.override {
-      commandLineArgs = "--enable-features=UseOzonePlatform,WebRTCPipeWireCapturer --ozone-platform=wayland";
-    })
+    vesktop
     prismlauncher
     deezer-desktop
   ] ++ [
