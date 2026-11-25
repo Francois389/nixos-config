@@ -83,6 +83,11 @@
     direnv = {
       enable = true;
       nix-direnv.enable = true;
+      enableZshIntegration = true;
+      silent = true;
+      config.global = {
+        hide_env_diff = true;
+      };
     };
 
     firefox.policies.Certificates.ImportEnterpriseRoots = true;
