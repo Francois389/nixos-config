@@ -146,6 +146,7 @@
     vscode
     eclipses.eclipse-modeling
     pv
+    android-studio
 
     # Bureautique / productivité
     libreoffice
