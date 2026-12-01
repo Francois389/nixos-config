@@ -140,7 +140,11 @@
     pnpm
     python3
     jdk25
-    jetbrains.idea
+    (jetbrains.idea.override {
+     vmopts = ''
+     -Dawt.toolkit.name=XToolkit
+     '';
+    })
     bruno
     maven
     vscode
