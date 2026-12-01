@@ -165,11 +165,11 @@
     (pkgs.callPackage ./pkgs/tigertag-studio.nix { })
 
     # Loisirs
-    vesktop
     prismlauncher
     deezer-desktop
   ] ++ [
     pkgs-unstable.pangolin-cli
+    pkgs-unstable.vesktop
   ] ++ [
     plantapp.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
