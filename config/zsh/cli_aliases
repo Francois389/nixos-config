@@ -12,3 +12,4 @@ alias cat='bat --paging=never'
 
 alias espace='du -sh * .; echo'
 alias copy='wl-copy'
+alias gw='./gradlew'
