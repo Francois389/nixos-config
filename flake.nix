@@ -20,9 +20,16 @@
     };
   };
 
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, plasma-manager, plantapp, agenix, ... }: {
+  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager, plasma-manager, plantapp, agenix, ... }:
+  let
+    pkgs-unstable = import nixpkgs-unstable {
+      system = "x86_64-linux";
+      config.allowUnfree = true;
+    };
+  in {
     nixosConfigurations.fsp-hp = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
+      specialArgs = { inherit pkgs-unstable; };
       modules = [
         ./configuration.nix
         agenix.nixosModules.default
@@ -36,11 +43,7 @@
             users.fsp = import ./home.nix;
             backupFileExtension = "backup";
             extraSpecialArgs = {
-              inherit plantapp;
-              pkgs-unstable = import nixpkgs-unstable {
-                system = "x86_64-linux";
-                config.allowUnfree = true;
-              };
+              inherit plantapp pkgs-unstable;
             };
           };
         }

@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs,  ... }:
 
 let
   sddmBackground = pkgs.runCommand "sddm-bg" {} ''
