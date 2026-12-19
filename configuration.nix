@@ -88,6 +88,8 @@ in
     hardinfo2 # Benchmarks et infos matérielles
     wayland-utils # Outils de diagnostic Wayland
     wl-clipboard # Presse-papier Wayland
+
+    nil
   ];
 
   programs.mtr.enable = true;
