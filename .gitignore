@@ -1,4 +1,3 @@
 /.directory
-*-key.pem
-rootCA-key.pem
-/result
+result
+*.qcow2

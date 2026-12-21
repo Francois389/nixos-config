@@ -1,0 +1,48 @@
+ls() {
+    eza --icons --group-directories-first "$@"
+}
+tree() {
+    ls --tree "$@"
+}
+fk() {
+  local pids
+  pids=($(ps -ef | fzf --exact --multi --preview='echo {} | awk "{print \$2}" | xargs -r ps -p {} -o cmd=' -q "$@" | awk '{print $2}'))
+  if [ ${#pids[@]} -gt 0 ]; then
+    echo "Éxecuter : \"kill ${pids[*]}\" ?"
+    echo "Confirmer [Entrer], Annuler [Ctrl + C]"
+    read -r
+    kill "${pids[@]}"
+    if [ $? -eq 0 ]; then
+      echo "Processus killed !"
+    fi
+  fi
+}
+mkdircd() {
+  mkdir -p $@
+  cd $@
+}
+testdir () {
+    local base="${TEST_BASE_DIR:-/tmp}"
+    local arg="$1" name target
+    if [[ -z "$arg" ]]
+    then
+        echo "Usage : testdir <url-git | nom>" >&2
+        return 1
+    fi
+    case "$arg" in
+        (http://* | https://* | ssh://* | git://* | git@* | *.git) name="${arg%/}"
+                name="${name%.git}"
+                name="${name##*/}"
+                name="${name##*:}"
+                target="$base/$name"
+                if [[ -d "$target" ]]
+                then
+                        echo "Le dossier $target existe déjà, pas de nouveau clone."
+                else
+                        git clone "$arg" "$target" || return 1
+                fi ;;
+        (*) target="$base/$arg"
+                mkdir -p "$target" || return 1 ;;
+    esac
+    cd "$target" || return 1
+}
