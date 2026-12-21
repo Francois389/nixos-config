@@ -1,4 +1,3 @@
-# Outils en ligne de commande (utilisables sur tout host, y compris sans bureau).
 {
   flake.modules.homeManager.cli-tools = { pkgs, ... }: {
     programs = {
