@@ -51,6 +51,7 @@
 
         plasma-home
         plasma-apps
+        plasma-panel
         qt-theme
         gtk-theme
         wallpapers
