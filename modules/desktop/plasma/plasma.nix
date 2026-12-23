@@ -1,5 +1,6 @@
 {
-  flake.modules.nixos.plasma = { pkgs, ... }:
+  flake.modules.nixos.plasma =
+    { pkgs, ... }:
     let
       sddmBackground = pkgs.runCommand "sddm-bg" { } ''
         mkdir -p $out

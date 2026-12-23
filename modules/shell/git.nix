@@ -6,11 +6,18 @@
 # `top` donne accès à la config flake-parts (le `config` interne est celui de Home Manager).
 { config, ... }@top:
 {
-  flake.modules.homeManager.git = { config, lib, pkgs, ... }:
+  flake.modules.homeManager.git =
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       cfg = config.my.git.signing;
-      extraSigners = pkgs.writeText "allowed_signers-extra"
-        (lib.concatMapStrings (k: "${top.config.my.user-fsp.email} ${k}\n") cfg.allowedKeys);
+      extraSigners = pkgs.writeText "allowed_signers-extra" (
+        lib.concatMapStrings (k: "${top.config.my.user-fsp.email} ${k}\n") cfg.allowedKeys
+      );
     in
     {
       options.my.git.signing = {

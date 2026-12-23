@@ -14,34 +14,36 @@
 { lib, ... }:
 {
   options.my.users-other = lib.mkOption {
-    type = lib.types.listOf (lib.types.submodule {
-      options = {
-        name = lib.mkOption {
-          type = lib.types.str;
-          description = "Nom de connexion.";
+    type = lib.types.listOf (
+      lib.types.submodule {
+        options = {
+          name = lib.mkOption {
+            type = lib.types.str;
+            description = "Nom de connexion.";
+          };
+          description = lib.mkOption {
+            type = lib.types.str;
+            default = "";
+            description = "Nom complet affiché.";
+          };
+          extraGroups = lib.mkOption {
+            type = lib.types.listOf lib.types.str;
+            default = [ ];
+            description = "Groupes supplémentaires (ex. wheel, docker).";
+          };
+          shell = lib.mkOption {
+            type = lib.types.str;
+            default = "bash";
+            description = "Nom du paquet shell dans pkgs (bash, zsh, fish…).";
+          };
+          initialPassword = lib.mkOption {
+            type = lib.types.nullOr lib.types.str;
+            default = null;
+            description = "Mot de passe initial (à changer ensuite).";
+          };
         };
-        description = lib.mkOption {
-          type = lib.types.str;
-          default = "";
-          description = "Nom complet affiché.";
-        };
-        extraGroups = lib.mkOption {
-          type = lib.types.listOf lib.types.str;
-          default = [ ];
-          description = "Groupes supplémentaires (ex. wheel, docker).";
-        };
-        shell = lib.mkOption {
-          type = lib.types.str;
-          default = "bash";
-          description = "Nom du paquet shell dans pkgs (bash, zsh, fish…).";
-        };
-        initialPassword = lib.mkOption {
-          type = lib.types.nullOr lib.types.str;
-          default = null;
-          description = "Mot de passe initial (à changer ensuite).";
-        };
-      };
-    });
+      }
+    );
     default = [ ];
     description = "Utilisateurs autres que l'utilisateur principal.";
   };
@@ -50,7 +52,10 @@
     {
       name = "alice";
       description = "Alice";
-      extraGroups = [ "wheel" "docker" ];
+      extraGroups = [
+        "wheel"
+        "docker"
+      ];
       initialPassword = "123456789";
     }
   ];

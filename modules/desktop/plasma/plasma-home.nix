@@ -9,11 +9,20 @@
 
       shortcuts = {
         kwin."Window Maximize" = "Meta+Up";
-        kwin.view_actual_size = [ "Meta+À" "Meta+0" ];
-        kwin.view_zoom_in = [ "Meta++" "Meta+=" ];
+        kwin.view_actual_size = [
+          "Meta+À"
+          "Meta+0"
+        ];
+        kwin.view_zoom_in = [
+          "Meta++"
+          "Meta+="
+        ];
         kwin.view_zoom_out = "Meta+-";
 
-        plasmashell."activate application launcher" = [ "Meta" "Alt+F1" ];
+        plasmashell."activate application launcher" = [
+          "Meta"
+          "Alt+F1"
+        ];
         plasmashell."activate task manager entry 1" = "Meta+&";
         plasmashell."activate task manager entry 2" = "Meta+É";
         plasmashell."activate task manager entry 3" = "Meta+\"";

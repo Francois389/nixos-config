@@ -71,7 +71,9 @@
       ];
 
       my.git.signing.enable = true;
-      my.git.signing.allowedKeys = [ "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPq8uDeoYFBCiZUbfKS+y3ud9gDm7ZU+SU5VOy66W4PO francois-sp@gmx.fr" ];
+      my.git.signing.allowedKeys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPq8uDeoYFBCiZUbfKS+y3ud9gDm7ZU+SU5VOy66W4PO francois-sp@gmx.fr"
+      ];
     };
   };
 }

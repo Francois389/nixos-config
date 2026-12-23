@@ -39,7 +39,11 @@
       cores = 2;
       graphics = false; # pas de fenêtre : console dans le terminal
       forwardPorts = [
-        { from = "host"; host.port = 2222; guest.port = 22; }
+        {
+          from = "host";
+          host.port = 2222;
+          guest.port = 22;
+        }
       ];
     };
   };
