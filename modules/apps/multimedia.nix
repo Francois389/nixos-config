@@ -5,6 +5,7 @@
       freecad
       vlc
       deezer-desktop
+      qbittorrent
     ];
   };
 }
