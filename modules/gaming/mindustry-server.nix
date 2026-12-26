@@ -5,6 +5,16 @@
       allowedUDPPorts = [ 6567 ];
     };
 
+    environment.systemPackages = [
+      (pkgs.writeShellScriptBin "mindustry-console" ''
+        journalctl -u mindustry-server -f -n 30 -o cat &
+        trap "kill $!" EXIT
+        while IFS= read -r cmd; do
+          echo "$cmd" > /run/mindustry-server.stdin
+        done
+      '')
+    ];
+
     # Canal pour envoyer des commandes à la console du serveur
     systemd.sockets.mindustry-server = {
       socketConfig = {
