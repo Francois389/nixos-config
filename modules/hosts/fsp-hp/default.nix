@@ -29,6 +29,7 @@
         docker
         virtualbox
         steam
+        mindustry-server
 
         firefox
         zsh
@@ -68,6 +69,8 @@
         multimedia
         gaming-apps
         plantapp
+
+        mindustry
       ];
 
       my.git.signing.enable = true;
